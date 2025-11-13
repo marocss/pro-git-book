@@ -59,3 +59,36 @@ This is an important distinction between Git and other VCSs. It makes Git recons
 Most operations in Git need only local files and resources to operate, unlike other CVCS where most operations have network latency overhead. Because the entire history of the project is on the local disk, most operations seem almost instantaneous.  
 To browse the project history, Git doesn't need to go out to the server to get the history, it simply reads it directly from the local database. To see the changes between the current version of a file and the file a month ago, Git can look up the file a month ago and do a local difference calculation, instead of having to either ask a remote server to do it or pull an older version of the file from the remote server to do it locally.  
 This means you can do things even offline or off VPN. You can commit until you get to a network connection to upload. If you can't get your VPN client working properly, you can still work. In Perforce, you can't do much when you are not connected to the server. In Subversion and CVS, you can edit files, but can't commit to your database.  
+
+#### Git Has Integrity
+Everything in Git is checksummed before being stored and is referred to by that checksum. It's impossible to change contents without Git knowing about it. Built into Git’s lowest levels and integral to Git's philosophy. Git detects lost information in transit or file corruption.  
+Git uses the SHA-1 hash: a 40-character hexadecimal string composed of hexadecimal characters and calculated based on file contents or a directory structure. Example of a SHA-1 hash:  
+`24b9da6552252987aa493b52f8696cd6d3b00373`  
+Git stores everything in its database not by file name but by the hash value of its contents. 
+
+#### Git Generally Only Adds Data
+Nearly all actions add data to the Git database. It is hard to get the system to do something that can't be undoable or make it erase data. You can lose uncommitted changes but after you commit a snapshot it is difficult to lose, especially if the database is regularly pushed to another repository.  
+This makes experimentation easy and enjoyable. More on how Git stores its data and how to recover what seems lost in [Undoing Things](https://git-scm.com/book/en/v2/ch00/_undoing).  
+
+#### The Three States
+Important — Git has three main states that files can reside in: _modified_, _staged_, and _committed_:  
+* Modified: file was changed but not committed to the database.  
+* Staged: a modified file in its current version marked to go into the next commit snapshot.  
+* Committed: all data is safely stored in the local database.  
+The three main sections of a Git project: the working tree, the staging area and the Git directory. 
+
+![working-tree_staging-area_git-directory](./assets/areas.png)
+
+The working tree is a single checkout of one version of the project. Files are pulled out of the compressed database in the Git directory and placed on disk to be used and manipulated.  
+The staging area is a file, generally in the Git directory, that stores information about what will go into your next commit. Its technical name in Git parlance is the "index".  
+The Git directory is where Git stores the metadata and object database for the project. The most important part of Git, and what is copied when you clone a repository from another computer.  
+Basic Git workflow:  
+1. Modify files in the working tree.
+2. Selectively stage the changes to be a part of the next commit, which adds _only_ those changes to the staging area.
+3. Commit, taking the files that are in the staging area and storing that snapshot permanently to the Git directory.  
+A file in the Git directory is considered a _committed_ file. If its modified and added to the staging area it is _staged_. If it was changed since it was checked out but has not been staged it is _modified_. More about these states in [Git Basics](https://git-scm.com/book/en/v2/ch00/ch02-git-basics-chapter).
+
+## 1.4 The command Line
+### The Command Line
+The command line is the only place you can run _all_ Git commands. A GUI is a matter of personal taste but all users will have the command line tools installed and available.  
+Prerequisites are knowing how to open the Terminal in macOS or Command Prompt or PowerShell in Windows. 
