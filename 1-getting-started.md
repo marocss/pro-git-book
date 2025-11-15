@@ -92,3 +92,78 @@ A file in the Git directory is considered a _committed_ file. If its modified an
 ### The Command Line
 The command line is the only place you can run _all_ Git commands. A GUI is a matter of personal taste but all users will have the command line tools installed and available.  
 Prerequisites are knowing how to open the Terminal in macOS or Command Prompt or PowerShell in Windows. 
+
+## 1.5 Installing Git
+### Installing Git
+You can either install as a package or via another installer, or download the source code and compile it yourself. Even if it is already installed, it is a good idea to update to the latest version.  
+> This book was written using Git version 2. Since Git is quite excellent at preserving backwards compatibility, any recent version should work just fine. Though most of the commands we use should work even in ancient versions of Git, some of them might not or might act slightly differently.
+
+#### Installing on Linux
+You can generally install via binary installer through the package management tool that comes with your distribution. On Fedora (or any closely-related RPM-based distribution, such as RHEL or CentOS) for example:  
+`sudo dnf install git-all`  
+
+On a Debian-based distribution, such as Ubuntu:  
+`sudo apt install git-all`  
+
+More instructions for installing on several different Unix distributions: https://git-scm.com/download/linux.
+
+#### Installing on macOS
+The easiest way is probably installing the Xcode Command Line Tools. You can do this by simply trying to run `git` from the Terminal for the first time.  
+`git --version`  
+If not installed, it will prompt you to install it.  
+A macOS Git installer is maintained and available at https://git-scm.com/download/mac.
+
+#### Installing on Windows 
+The most official build is available at https://git-scm.com/download/win. It is a project called Git for Windows, which is separate from Git itself. More information: https://gitforwindows.org.  
+For an automated installation use the [Git Chocolatey package](https://community.chocolatey.org/packages/git) (community-maintained).  
+
+#### Installing from Source
+It may be useful to install Git from source because you'll get the most recent version. Binary installers tend to be a bit behind.  
+For this installation the folliwing libraries that Git depends on are needed: autotools, curl, zlib, openssl, expat, and libiconv.  
+```
+sudo dnf install dh-autoreconf curl-devel expat-devel gettext-devel \
+  openssl-devel perl-devel zlib-devel
+
+sudo apt-get install dh-autoreconf libcurl4-gnutls-dev libexpat1-dev \
+  gettext libz-dev libssl-dev
+```
+
+In order to be able to add the documentation in various formats, these additional dependecies are required:  
+```
+sudo dnf install asciidoc xmlto docbook2X
+
+sudo apt-get install asciidoc xmlto docbook2x
+```
+> Users of RHEL and RHEL-derivatives like CentOS and Scientific Linux will have to enable the EPEL repository to download the docbook2X package.
+
+If Debian-based, `install-info` is also needed.
+`sudo apt-get install install-info `
+
+If RPM-based, `getopt` package is also needed.
+`sudo dnf install getopt`
+
+Additionally, if using Fedora/RHEL/RHEL-derivatives: 
+`sudo ln -s /usr/bin/db2x_docbook2texi /usr/bin/docbook2x-texi`
+due to binary name differences.
+
+With all the necessary dependencies the latest tagged release can be found at:  
+* [kernel.org site](https://www.kernel.org/pub/software/scm/git)  
+* [GitHub](https://github.com/git/git/tags)  
+
+Compile and install: 
+```
+tar -zxf git-2.8.0.tar.gz
+cd git-2.8.0
+make configure
+./configure --prefix=/usr
+make all doc info
+sudo make install install-doc install-html install-info
+```
+
+After this it's possible to get Git via Git itself for updates:    
+`git clone https://git.kernel.org/pub/scm/git/git.git`
+
+## 1.6 First-Time Git Setup
+### First-Time Git Setup
+You should have to customize your Git environment only once. The customization stays the same between upgrades. You can change them at any time.  
+Git comes with the `git config` tool to get and set configuration variables that control how Git looks and operates.
